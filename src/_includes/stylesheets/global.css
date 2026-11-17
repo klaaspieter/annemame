@@ -57,12 +57,41 @@
   }
 }
 
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/allo/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/allo/Allo-Oblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/allo/Allo-BoldOblique.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 body {
   margin: 0;
   color: var(--color-text);
 
   font-size: var(--step-0);
-  font-family: system-ui, sans-serif;
+  font-family: "Allo", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-variation-settings: "ROND" 50;
+  line-height: 1.45;
+  letter-spacing: 0;
 
   text-align: left;
 
@@ -180,13 +209,18 @@ tbody tr:nth-child(odd) {
   background-size: var(--background-size);
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  font-variation-settings: "ROND" 50;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
 h1 {
   font-size: var(--step-5);
-  font-weight: normal;
 }
 
 h2 {
-  font-weight: normal;
   font-size: var(--step-4);
 }
 
