@@ -54,6 +54,24 @@ accessories:
       secret:
         - DATABASE_URL
 
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:v2.19.3
+    host: annema.me
+    env:
+      clear:
+        APP_URL: https://id.annema.me
+        TRUST_PROXY: "true"
+      secret:
+        - ENCRYPTION_KEY:POCKET_ID_ENCRYPTION_KEY
+    directories:
+      - pocket-id-data:/app/data
+    proxy:
+      host: id.annema.me
+      ssl: true
+      app_port: 1411
+      healthcheck:
+        path: /healthz
+
 aliases:
   add-umami-to-proxy: |
     server exec docker exec kamal-proxy kamal-proxy deploy umami

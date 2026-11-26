@@ -1,0 +1,15 @@
+---
+permalink: /.well-known/webfinger
+eleventyExcludeFromCollections: true
+# nginx.conf serves it as application/jrd+json.
+eleventyAllowMissingExtension: true
+---
+{
+  "subject": "acct:kp@annema.me",
+  "links": [
+    {
+      "rel": "http://openid.net/specs/connect/1.0/issuer",
+      "href": "https://id.annema.me"
+    }
+  ]
+}
