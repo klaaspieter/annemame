@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <!-- Alpha shades the curved yarn while CSS supplies its color. -->
+    <linearGradient id="yarn" x2="0" y2="1">
+      <stop stop-opacity=".58"/>
+      <stop offset=".35" stop-opacity="1"/>
+      <stop offset=".7" stop-opacity=".91"/>
+      <stop offset="1" stop-opacity=".45"/>
+    </linearGradient>
+    <rect id="stitch" x="-9.7" y="-4.8" width="19.4" height="9.6" rx="3.5" fill="url(#yarn)"/>
+    <!-- One quarter of the nested diamonds, mirrored at the thread edges. -->
+    <g id="quarter">
+      <use href="#stitch" x="10" y="5"/>
+      <use href="#stitch" x="40" y="5"/>
+      <use href="#stitch" x="80" y="5"/>
+      <use href="#stitch" x="30" y="15"/>
+      <use href="#stitch" x="70" y="15"/>
+      <use href="#stitch" x="20" y="25"/>
+      <use href="#stitch" x="60" y="25"/>
+      <use href="#stitch" x="90" y="25"/>
+      <use href="#stitch" x="10" y="35"/>
+      <use href="#stitch" x="50" y="35"/>
+      <use href="#stitch" x="80" y="35"/>
+      <use href="#stitch" x="40" y="45"/>
+      <use href="#stitch" x="70" y="45"/>
+      <use href="#stitch" x="30" y="55"/>
+      <use href="#stitch" x="60" y="55"/>
+      <use href="#stitch" x="20" y="65"/>
+      <use href="#stitch" x="50" y="65"/>
+      <use href="#stitch" x="90" y="65"/>
+      <use href="#stitch" x="10" y="75"/>
+      <use href="#stitch" x="40" y="75"/>
+      <use href="#stitch" x="80" y="75"/>
+      <use href="#stitch" x="30" y="85"/>
+      <use href="#stitch" x="70" y="85"/>
+      <use href="#stitch" x="20" y="95"/>
+      <use href="#stitch" x="60" y="95"/>
+      <use href="#stitch" x="90" y="95"/>
+    </g>
+  </defs>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="translate(200 0) scale(-1 1)"/>
+  <use href="#quarter" transform="translate(0 200) scale(1 -1)"/>
+  <use href="#quarter" transform="translate(200 200) scale(-1 -1)"/>
+</svg>

@@ -13,8 +13,6 @@
 {% include "stylesheets/utilities/uppercased.css" %}
 
 :root {
-  --color-primary: var(--color-blueberry);
-
   /* sufficient contrast */
   --color-text: var(--color-gray-900);
   --color-text-weak: var(--color-gray-800);
@@ -35,7 +33,6 @@
   --color-eemgoed-accent: #4d7c0f;
 
   --color-background: var(--color-primary-950);
-  --color-background-pattern: oklch(from var(--color-primary-800) l c h / 0.2);
   --color-background-banner: oklch(from var(--color-primary-800) l c h / 0.3);
 }
 
@@ -53,7 +50,6 @@
     --color-border: var(--color-primary-400);
 
     --color-background: var(--color-primary-50);
-    --color-background-pattern: var(--color-primary-100);
   }
 }
 
@@ -95,27 +91,57 @@ body {
 
   text-align: left;
 
-  --pattern-size: 32px;
-  --background-size: var(--pattern-size) var(--pattern-size);
-  --background-size-half: calc(var(--pattern-size) / 2) calc(var(--pattern-size) / 2);
+  --pattern-size: 40px;
+  /* Keep the same lightness gap across pale and deep wrap colors. */
+  --warp: var(--color-primary-800);
+  --weft: var(--color-primary-700);
+  background-color: var(--color-background);
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+}
 
-  background:
-    repeating-linear-gradient( 45deg, transparent calc(-650%/13) calc(50%/13),var(--color-background-pattern) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-background-pattern) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-background-pattern) 0 calc(300%/13)),
+/* The vertical yarn shows through between horizontal stitches. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0003, #fff2 40%, transparent 75%, #0003)
+    0 0 / calc(var(--pattern-size) / 20) 100% var(--warp);
+}
 
-    repeating-linear-gradient( 45deg, transparent calc(-650%/13) calc(50%/13),var(--color-background-pattern) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-background-pattern) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-background-pattern) 0 calc(300%/13)) var(--background-size-half),
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--weft);
+  mask: url("/images/weave.svg") 0 0 / var(--pattern-size) repeat;
+}
 
-    repeating-linear-gradient(-45deg, transparent  calc(-650%/13) calc(50%/13),var(--color-background-pattern) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-background-pattern) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-background-pattern) 0 calc(300%/13)),
+body::before,
+body::after {
+  z-index: -1;
+}
 
-    repeating-linear-gradient(-45deg, transparent calc(-650%/13) calc(50%/13),var(--color-background-pattern) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-background-pattern) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-background-pattern) 0 calc(300%/13)) var(--background-size-half) var(--color-background);
-  background-size: var(--background-size);
+body::before {
+  opacity: 0.025;
+}
+
+body::after {
+  opacity: 0.12;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    --warp: var(--color-primary-100);
+    --weft: var(--color-primary-300);
+  }
+
+  body::before { opacity: 0.06; }
+  body::after { opacity: 0.17; }
+  [data-theme="blueberry"] body::after { opacity: 0.26; }
 }
 
 :where(body, h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
@@ -173,40 +199,6 @@ tbody tr:nth-child(odd) {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-}
-
-.theme-picker {
-  display: none;
-}
-
-.theme-picker button {
-  cursor: pointer;
-  outline: inherit;
-  background: none;
-  border: none;
-
-  width: var(--pattern-size);
-  height: var(--pattern-size);
-
-  border-radius: 30%;
-
-  background:
-    repeating-linear-gradient( 45deg, transparent calc(-650%/13) calc(50%/13),var(--color-primary) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-primary) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-primary) 0 calc(300%/13)),
-
-    repeating-linear-gradient( 45deg, transparent calc(-650%/13) calc(50%/13),var(--color-primary) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-primary) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-primary) 0 calc(300%/13)) var(--background-size-half),
-
-    repeating-linear-gradient(-45deg, transparent  calc(-650%/13) calc(50%/13),var(--color-primary) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-primary) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-primary) 0 calc(300%/13)),
-
-    repeating-linear-gradient(-45deg, transparent calc(-650%/13) calc(50%/13),var(--color-primary) 0 calc(100%/13),
-    transparent 0 calc(150%/13),var(--color-primary) 0 calc(200%/13),
-    transparent 0 calc(250%/13),var(--color-primary) 0 calc(300%/13)) var(--background-size-half) oklch(from var(--color-primary) 0.55 c h);
-  background-size: var(--background-size);
 }
 
 h1, h2, h3, h4, h5, h6 {
