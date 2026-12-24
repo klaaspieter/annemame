@@ -1,0 +1,36 @@
+/* Alabaster (p00f/alabaster.nvim), with darker green on light backgrounds. */
+.prose pre {
+  --comment: #aa3731;
+  --string: #387521;
+  --constant: #7a3e9d;
+  --definition: #325cc0;
+
+  color: #000;
+  background: #f7f7f7;
+
+  @media (prefers-color-scheme: dark) {
+    --comment: #dfdf8e;
+    --string: #95cb82;
+    --constant: #cc8bc9;
+    --definition: #71ade7;
+
+    color: #cecece;
+    background: #0e1415;
+  }
+
+  & .token.comment {
+    color: var(--comment);
+  }
+
+  & .token:is(.string, .string-literal, .char, .regex) {
+    color: var(--string);
+  }
+
+  & .token:is(.constant, .number, .boolean) {
+    color: var(--constant);
+  }
+
+  & .token.function-definition {
+    color: var(--definition);
+  }
+}
