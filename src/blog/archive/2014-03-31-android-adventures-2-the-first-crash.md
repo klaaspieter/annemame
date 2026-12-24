@@ -13,7 +13,7 @@ First, instead of crashing I catch the NullPointerException causing the crash an
 
 I dislike catching unchecked exceptions though because I could be hiding a different problem too. In order to actually fix (instead of hide) the issue I'll need more information.
 
-My assumption is that the crasher is related to the Fragment lifecycle thus I want to know more about it's state when the crash happens. The `Fragment` class has method called \[`dump`]\(http://developer.android.com/reference/android/app/Fragment.html#dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String\[])) but it's usage is a bit obscure to a beginning Java developer like myself. It took some googling and trial and error but this is the working solution:
+My assumption is that the crasher is related to the Fragment lifecycle thus I want to know more about it's state when the crash happens. The `Fragment` class has method called [`dump`](https://developer.android.com/reference/android/app/Fragment#dump(java.lang.String,%2520java.io.FileDescriptor,%2520java.io.PrintWriter,%2520java.lang.String[])) but it's usage is a bit obscure to a beginning Java developer like myself. It took some googling and trial and error but this is the working solution:
 
 ```java
 ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
