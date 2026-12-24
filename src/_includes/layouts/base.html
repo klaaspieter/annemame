@@ -23,12 +23,13 @@
     <header class="brand-header">
       <div class="wrapper">
         <div class="cluster">
-        <a href="/">annema.me</a>
-
-        {% if eleventyNavigation.parent == "blog" %}
-        / <a href="/blog">blog</a>
-        {% endif %}
-
+          <a href="/">annema.me</a>
+          {% if eleventyNavigation.parent == "blog" %}
+            / <a href="/blog">blog</a>
+          {% elif eleventyNavigation.parent == "archive" %}
+            / <a href="/blog/archive">archive</a>
+          {% endif %}
+        </div>
       </div>
     </header>
 
