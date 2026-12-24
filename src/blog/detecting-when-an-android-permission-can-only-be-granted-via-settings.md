@@ -99,7 +99,7 @@ currentState is PermissionStatus.Denied && currentState.shouldShowRationale &&
 newState is PermissionStatus.Denied && !newState.shouldShowRationale
 ```
 
-## Rejecting partial permissions
+### Rejecting partial permissions
 
 The flow for partial permissions is slightly different:
 
