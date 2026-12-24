@@ -12,12 +12,7 @@ permalink: "/blog/archive/"
   </p>
   <ol role="list" class="stack">
     {% for post in collections.archive | reverse %}
-    <li class="cluster">
-      <time datetime="{{ post.date | htmlDateString }}"
-        >{{ post.date | readableDate }}</time
-      >
-      <a href="{{ post.url }}">{{ post.data.title }}</a>
-    </li>
+      {% include "partials/post-item.html" %}
     {% endfor %}
   </ol>
 </article>
