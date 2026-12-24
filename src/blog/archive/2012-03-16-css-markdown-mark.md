@@ -82,19 +82,6 @@ I've been impressed with icons created in CSS3 and decided to have a go at it. A
         border-top-color:white;
     }
 
-    /* Not part of the actual icons */
-    .cutout-positioner {
-        position:absolute;
-        top:0px;
-        left:269px;
-    }
-
-    .solid-positioner {
-        position:absolute;
-        top:0px;
-        left:530px;
-    }
-
     /* Make the spec background white because it doesn't really work with my blog's background */
     .markdown.spec {
         background-color:white;
@@ -107,22 +94,18 @@ I've been impressed with icons created in CSS3 and decided to have a go at it. A
 
 </style>
 
-<div style="position:relative; margin-bottom:30px;">
+<div class="cluster" style="--cluster-column-gap: 77px; margin-bottom:30px;">
     <div class="markdown spec">
         <div class="stem"></div>
         <div class="arrow"></div>
     </div>
-    <div class="cutout-positioner">
-        <div class="markdown cutout">
-            <div class="stem"></div>
-            <div class="arrow"></div>
-        </div>
+    <div class="markdown cutout">
+        <div class="stem"></div>
+        <div class="arrow"></div>
     </div>
-    <div class="solid-positioner">
-        <div class="markdown solid">
-            <div class="stem"></div>
-            <div class="arrow"></div>
-        </div>
+    <div class="markdown solid">
+        <div class="stem"></div>
+        <div class="arrow"></div>
     </div>
 </div>
 

@@ -255,6 +255,18 @@ pre code {
   display: block;
 }
 
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose table {
+  overflow-wrap: normal;
+}
+
+.prose h1 {
+  text-wrap: balance;
+}
+
 .prose h2 {
   margin-block-start: var(--space-2xl);
 }
